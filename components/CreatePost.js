@@ -1,6 +1,7 @@
 // components/CreatePost.js
 import { useState, useEffect } from 'react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
+import Image from 'next/image'
 
 const CreatePost = ({ onCreatePost, onCancel }) => {
   const [content, setContent] = useState('')
@@ -67,10 +68,13 @@ const CreatePost = ({ onCreatePost, onCancel }) => {
         
         {image && (
           <div className="mt-4 rounded-xl overflow-hidden">
-            <img 
+            <Image 
               src={image} 
               alt="Preview" 
-              className="w-full h-auto object-cover max-h-80"
+              width={800}
+              height={600}
+              className="w-full h-auto object-cover"
+              style={{ maxHeight: '320px' }}
             />
           </div>
         )}

@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { HeartIcon, ChatBubbleLeftIcon, ArrowUpTrayIcon } from '@heroicons/react/24/outline'
 import { HeartIcon as HeartSolid } from '@heroicons/react/24/solid'
+import Image from 'next/image'
 import toast from 'react-hot-toast'
 
 const Post = ({ post }) => {
@@ -46,7 +47,7 @@ const Post = ({ post }) => {
   }
 
   return (
-        <div className="bg-gradient-to-br from-gray-800 to-gray-900 bg-opacity-70 backdrop-blur-lg rounded-2xl p-6 border border-white border-opacity-30 shadow-lg">
+    <div className="bg-gradient-to-br from-gray-800 to-gray-900 bg-opacity-70 backdrop-blur-lg rounded-2xl p-6 border border-white border-opacity-30 shadow-lg">
       <div className="flex items-start space-x-4">
         <div className="h-12 w-12 rounded-full bg-gradient-to-r from-yellow-400 to-red-500 flex items-center justify-center">
           <span className="font-bold text-white">{post.username.charAt(0)}</span>
@@ -64,9 +65,11 @@ const Post = ({ post }) => {
           
           {post.image && (
             <div className="mt-4 rounded-xl overflow-hidden">
-              <img 
+              <Image 
                 src={post.image} 
                 alt="Post content" 
+                width={800}
+                height={600}
                 className="w-full h-auto object-cover"
               />
             </div>
@@ -143,4 +146,4 @@ const Post = ({ post }) => {
   )
 }
 
-export default Post;
+export default Post

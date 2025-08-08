@@ -1,11 +1,13 @@
 // app/search/page.js
 'use client'
-import { useState, useEffect, useRouter } from 'react'
+import { useState, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
+import { Suspense } from 'react'
 import Sidebar from '@/components/Sidebar'
 import Post from '@/components/Post'
 
-export default function SearchPage() {
+
+function SearchResults() {
   const searchParams = useSearchParams()
   const query = searchParams.get('q') || ''
   const [posts, setPosts] = useState([])
@@ -32,6 +34,24 @@ export default function SearchPage() {
     }
   }, [query])
 
+  if (loading) {
+    return <div className="text-center py-8 text-white text-opacity-80">Loading...</div>
+  }
+
+  if (posts.length === 0) {
+    return <div className="text-center py-8 text-white text-opacity-80">No results found for `{query}`</div>
+  }
+
+  return (
+    <div className="space-y-6">
+      {posts.map((post) => (
+        <Post key={post.id} post={post} />
+      ))}
+    </div>
+  )
+}
+
+export default function SearchPage() {
   return (
     <div className="min-h-screen">
       <div className="flex flex-col md:flex-row gap-8">
@@ -46,22 +66,12 @@ export default function SearchPage() {
         <div className="w-full md:w-3/4 lg:w-3/4">
           <div className="bg-gradient-to-br from-gray-800 to-gray-900 bg-opacity-90 backdrop-blur-lg rounded-2xl p-6 mb-8 border border-white border-opacity-30 shadow-lg">
             <h1 className="text-3xl font-bold text-white mb-2">Search Results</h1>
-            <p className="text-white text-opacity-80">Showing results for `{query}`</p>
+            <p className="text-white text-opacity-80">Showing results for your search</p>
           </div>
           
-          {loading ? (
-            <div className="text-center py-8 text-white text-opacity-80">Loading...</div>
-          ) : posts.length > 0 ? (
-            <div className="space-y-6">
-              {posts.map((post) => (
-                <Post key={post.id} post={post} />
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-8 text-white text-opacity-80">
-              No results found for `{query}`
-            </div>
-          )}
+          <Suspense fallback={<div className="text-center py-8 text-white text-opacity-80">Loading...</div>}>
+            <SearchResults />
+          </Suspense>
         </div>
       </div>
     </div>
