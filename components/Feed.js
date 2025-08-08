@@ -44,7 +44,7 @@ const Feed = ({ posts, setPosts }) => {
               onClick={() => setIsCreating(true)}
               className="w-full bg-gray-700 bg-opacity-50 rounded-full py-3 px-4 text-sm text-left text-gray-300 hover:bg-opacity-70 transition-colors"
             >
-              What's happening, {user.name}?
+              What`s happening, {user.name}?
             </button>
             
             <div className="flex items-center space-x-4 mt-4 ">

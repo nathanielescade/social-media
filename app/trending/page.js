@@ -43,7 +43,7 @@ export default function TrendingPage() {
         <div className="w-full md:w-3/4 lg:w-3/4">
           <div className="bg-black bg-opacity-20 backdrop-blur-lg rounded-2xl p-6 mb-8 border border-white border-opacity-30 shadow-lg">
             <h1 className="text-3xl font-bold text-white mb-2">Trending Now</h1>
-            <p className="text-white text-opacity-80">See what's popular on Neon Social</p>
+            <p className="text-white text-opacity-80">See what`s popular on Neon Social</p>
           </div>
           
           <TrendingContent posts={trendingPosts} topics={trendingTopics} />

@@ -46,7 +46,7 @@ export default function SearchPage() {
         <div className="w-full md:w-3/4 lg:w-3/4">
           <div className="bg-gradient-to-br from-gray-800 to-gray-900 bg-opacity-90 backdrop-blur-lg rounded-2xl p-6 mb-8 border border-white border-opacity-30 shadow-lg">
             <h1 className="text-3xl font-bold text-white mb-2">Search Results</h1>
-            <p className="text-white text-opacity-80">Showing results for "{query}"</p>
+            <p className="text-white text-opacity-80">Showing results for `{query}`</p>
           </div>
           
           {loading ? (
@@ -59,7 +59,7 @@ export default function SearchPage() {
             </div>
           ) : (
             <div className="text-center py-8 text-white text-opacity-80">
-              No results found for "{query}"
+              No results found for `{query}`
             </div>
           )}
         </div>

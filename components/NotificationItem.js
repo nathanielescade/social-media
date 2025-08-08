@@ -30,7 +30,7 @@ const NotificationItem = ({ notification, markAsRead }) => {
       case 'comment':
         return (
           <>
-            <span className="font-semibold">{notification.user.name}</span> commented on your post: "{notification.comment}"
+            <span className="font-semibold">{notification.user.name}</span> commented on your post: `{notification.comment}`
           </>
         )
       case 'follow':
